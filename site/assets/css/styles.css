@@ -520,3 +520,17 @@ code { font-size: 0.85em; }
 /* Keep "PDF · N pages · X MB" and "Download" each on one line; the link drops below when the card is narrow. */
 .dl-card .dl-action { white-space: nowrap; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
 .dl-card .dl-action strong { margin-left: auto; }
+
+/* Hardware front-panel illustrations (firewalls page). Source art has a white background. */
+.panel-heading { margin-top: 28px; }
+.panel-note { margin: 0 0 16px; }
+.panel-fig { margin: 0 0 24px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.panel-fig > a { display: block; background: #fff; padding: 12px; }
+.panel-fig img { display: block; width: 100%; height: auto; }
+.panel-fig figcaption { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+.panel-fig h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.panel-fig ol { columns: 2 320px; column-gap: 32px; padding-left: 22px; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+.panel-fig li { break-inside: avoid; margin-bottom: 4px; }
+.panel-fig li::marker { color: var(--cyan); font-weight: 600; }
+.note a { color: var(--cyan); text-decoration: none; }
+.note a:hover { text-decoration: underline; }

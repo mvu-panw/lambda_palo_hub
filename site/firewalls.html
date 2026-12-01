@@ -6,7 +6,7 @@
   <title>Next-Gen Firewalls | Lambda Resource Hub</title>
   <meta name="description" content="Compare the PA-5500, PA-5400, PA-3400, and PA-1400 series and download their datasheets." />
   <link rel="icon" type="image/png" href="assets/images/PAN-Color.png" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=6" />
 </head>
 <body>
   <nav>
@@ -46,7 +46,10 @@
             <tr><th>Model</th><th>Firewall (appmix)</th><th>Threat Prevention</th><th>IPsec VPN</th><th>Max sessions</th><th>New sessions/s</th></tr>
           </thead>
           <tbody>
-            <tr class="series-row"><td colspan="6">PA-5500 Series &middot; 3U</td></tr>
+            <tr class="series-row"><td colspan="6">PA-5500 Series &middot; 2U (PA-5510&ndash;5530) / 3U (PA-5540&ndash;5580)</td></tr>
+            <tr><td>PA-5510</td><td>65 Gbps</td><td>45 Gbps</td><td>TBD</td><td>7M</td><td>TBD</td></tr>
+            <tr><td>PA-5520</td><td>75 Gbps</td><td>55 Gbps</td><td>TBD</td><td>12M</td><td>TBD</td></tr>
+            <tr><td>PA-5530</td><td>100 Gbps</td><td>65 Gbps</td><td>TBD</td><td>14M</td><td>TBD</td></tr>
             <tr><td>PA-5540</td><td>150 Gbps</td><td>90 Gbps</td><td>80 Gbps</td><td>39M</td><td>1.33M</td></tr>
             <tr><td>PA-5550</td><td>175 Gbps</td><td>120 Gbps</td><td>100 Gbps</td><td>49M</td><td>1.67M</td></tr>
             <tr><td>PA-5560</td><td>240 Gbps</td><td>180 Gbps</td><td>125 Gbps</td><td>74M</td><td>2.5M</td></tr>
@@ -70,7 +73,7 @@
         </table>
       </div>
     </div>
-    <p class="note" style="margin-bottom:40px;">From each series datasheet. Firewall throughput is measured with App-ID and logging enabled (appmix). Threat Prevention adds IPS, antivirus, anti-spyware, WildFire, and file blocking. IPsec uses 64 KB HTTP transactions. New sessions per second uses 1-byte HTTP transactions. See each datasheet for the full test conditions.</p>
+    <p class="note" style="margin-bottom:40px;">From each series datasheet. Firewall throughput is measured with App-ID and logging enabled (appmix). Threat Prevention adds IPS, antivirus, anti-spyware, WildFire, and file blocking. IPsec uses 64 KB HTTP transactions. New sessions per second uses 1-byte HTTP transactions. PA-5500 figures were measured on PAN-OS 12.2; values marked TBD are not yet published in the datasheet. See each datasheet for the full test conditions.</p>
 
     <section class="series card" id="pa-5500">
       <div class="series-head">
@@ -78,16 +81,79 @@
         <a class="btn btn-primary" href="assets/docs/datasheets/pa-5500-series.pdf" download>Download datasheet &darr;</a>
       </div>
       <div class="prose">
-        <p>A quantum-optimized NGFW for high-speed data centers, internet gateways, and service providers. It is built on the FE-400 ASIC for high throughput and low latency, and supports NGFW clustering for high availability at scale.</p>
+        <p>A quantum-optimized NGFW family that spans midtier enterprise perimeters (PA-5510 to PA-5530) to hyperscale data centers, high-speed internet gateways, and service providers (PA-5540 to PA-5580). It is built on FE400 and FE100X ASICs for high throughput and low latency, and supports NGFW clustering for high availability at scale.</p>
         <ul>
-          <li><strong>Models:</strong> PA-5540, PA-5550, PA-5560, PA-5570, PA-5580</li>
+          <li><strong>Models:</strong> PA-5510, PA-5520, PA-5530 (2U); PA-5540, PA-5550, PA-5560, PA-5570, PA-5580 (3U)</li>
+          <li><strong>Data ports, PA-5510/5520/5530:</strong> 10GE Cu mGig (8), 10GE SFP+ (12), 10G/25G SFP28 (8), 40G/100G QSFP28 (6)</li>
           <li><strong>Data ports, PA-5540/5550:</strong> 10G/25G SFP28 (16), 40G/100G QSFP28 (16), 100G/400G QSFP-DD (4)</li>
           <li><strong>Data ports, PA-5560/5570/5580:</strong> 10G/25G SFP28 (8), 40G/100G QSFP28 (12), 100G/400G QSFP-DD (8)</li>
-          <li><strong>HSCI:</strong> 100G/400G QSFP-DD (2), plus dedicated 10G log ports</li>
-          <li><strong>Chassis:</strong> 3U, 19" rack; 2,100 W average / 3,100 W max; front-to-back airflow</li>
+          <li><strong>HSCI:</strong> 100G (2) on PA-5510&ndash;5530; 100G/400G QSFP-DD (2) on PA-5540&ndash;5580; plus dedicated 10G SFP+ log ports</li>
+          <li><strong>Chassis, PA-5510/5520/5530:</strong> 2U, 19" rack; 1+1 redundant 1,200 W AC or DC power supplies; 960 GB RAID1 SSD pair (optional 3.84 TB)</li>
+          <li><strong>Chassis, PA-5540&ndash;5580:</strong> 3U, 19" rack; 2,100 W average / 3,100 W max; 3.84 TB RAID1 SSD pair; front-to-back airflow</li>
           <li><strong>Post-quantum:</strong> PQC decryption and VPN, plus a PCIe slot reserved for future post-quantum capabilities</li>
         </ul>
       </div>
+      <h3 class="panel-heading">Front panel and interface layout</h3>
+      <p class="note panel-note">Numbered callouts match the list under each illustration. Port numbers with a black background support breakout into four interfaces.</p>
+        <figure class="panel-fig">
+          <a href="assets/images/hardware/pa-5510-5530-front.jpg" target="_blank" rel="noopener"><img src="assets/images/hardware/pa-5510-5530-front.jpg" alt="PA-5510 front panel with numbered callouts" loading="lazy" width="1400"></a>
+          <figcaption>
+            <h4>PA-5510, PA-5520, PA-5530 &middot; 2U (PA-5510 pictured)</h4>
+            <ol>
+              <li>USB-C port for bootstrap and enhanced factory reset</li>
+              <li>Console port (USB-C)</li>
+              <li>Console port (RJ-45)</li>
+              <li>Management port (1G/10G SFP+)</li>
+              <li>Logging port (1G/10G SFP+)</li>
+              <li>LED status indicators (10)</li>
+              <li>SSD cover</li>
+              <li>Copper RJ-45 ports (8): 1G/2.5G/5G/10G. Port 1 is used for Zero Touch Provisioning.</li>
+              <li>SFP/SFP+ ports (12): 1G/10G</li>
+              <li>SFP28 ports (8): 10G/25G</li>
+              <li>QSFP28 ports (6): 40G/100G. Ports 30 and 32 each break out into four 10G/25G interfaces.</li>
+              <li>HSCI ports (2): 40G/100G, for HA1 (control) and HA2 (data link) in active/passive HA</li>
+            </ol>
+          </figcaption>
+        </figure>
+        <figure class="panel-fig">
+          <a href="assets/images/hardware/pa-5540-5550-front.jpg" target="_blank" rel="noopener"><img src="assets/images/hardware/pa-5540-5550-front.jpg" alt="PA-5550 front panel with numbered callouts" loading="lazy" width="1400"></a>
+          <figcaption>
+            <h4>PA-5540, PA-5550 &middot; 3U (PA-5550 pictured)</h4>
+            <ol>
+              <li>SFP28 ports (16): 10G/25G. SFP+/SFP28 optics and SFP+ copper modules; no 1G SFP and no native RJ-45.</li>
+              <li>QSFP28 ports (16): 40G/100G</li>
+              <li>QSFP-DD ports (4): 40G/100G/400G</li>
+              <li>HSCI ports (2): 100G/400G Inter Firewall Link for NGFW clustering. Do not assign an IP address.</li>
+              <li>QR code linking to product documentation</li>
+              <li>Drive cover for the RAID1 SSD pair (PAN-OS system files and logs)</li>
+              <li>Management ports MGT-A/MGT-B (1G/10G SFP+, bonded as bond0) and log ports LOG-1/LOG-2 (10G SFP+, LACP bond1)</li>
+              <li>Console port (RJ-45)</li>
+              <li>Console port (USB-C)</li>
+              <li>USB port for a bootstrap bundle</li>
+              <li>LED status indicators (9)</li>
+            </ol>
+          </figcaption>
+        </figure>
+        <figure class="panel-fig">
+          <a href="assets/images/hardware/pa-5560-5580-front.jpg" target="_blank" rel="noopener"><img src="assets/images/hardware/pa-5560-5580-front.jpg" alt="PA-5570 front panel with numbered callouts" loading="lazy" width="1400"></a>
+          <figcaption>
+            <h4>PA-5560, PA-5570, PA-5580 &middot; 3U (PA-5570 pictured)</h4>
+            <ol>
+              <li>QSFP28 ports (12): 40G/100G</li>
+              <li>QSFP-DD ports (8): 40G/100G/400G</li>
+              <li>SFP28 ports (8): 10G/25G (SFP+ and SFP28 optics)</li>
+              <li>HSCI ports (2): 100G/400G Inter Firewall Link for NGFW clustering. Do not assign an IP address.</li>
+              <li>QR code linking to product documentation</li>
+              <li>Drive cover for the RAID1 SSD pair (PAN-OS system files and logs)</li>
+              <li>Management ports MGT-A/MGT-B (1G/10G SFP+, bonded as bond0) and log ports LOG-1/LOG-2 (10G SFP+, LACP bond1)</li>
+              <li>Console port (RJ-45)</li>
+              <li>Console port (USB-C)</li>
+              <li>USB port for a bootstrap bundle</li>
+              <li>LED status indicators (9)</li>
+            </ol>
+          </figcaption>
+        </figure>
+      <p class="note">Illustrations and component details from the <a href="https://docs.paloaltonetworks.com/hardware/pa-5500-hardware-reference/pa-5500-series-firewall-overview/pa-5500-series-firewall-components" target="_blank" rel="noopener">PA-5500 Series Hardware Reference</a>. Select an image to open it full size.</p>
     </section>
 
     <section class="series card" id="pa-5400">

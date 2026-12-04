@@ -27,10 +27,10 @@ There is no build, lint, or test. To check links, extract every `href`/`src` fro
 
   | Page | Holds |
   |---|---|
-  | `index` | Quick downloads (PA-5500/5400/3400/1400 + AIRS datasheet), Explore grid linking every page |
+  | `index` | Quick downloads (PA-5500/5400/3400/1400 + AIRS datasheet), a "Cortex datasheets" row (XSIAM, XDR, AgentiX, Agentic Assistant, Agentic Endpoint Security), Explore grid linking every page |
   | `firewalls` | Spec comparison table, per-series cards |
   | `ai-security` | AIRS datasheet, 4 AIRS product guides, 8 GenAI reference architectures |
-  | `soc` | Cortex XSIAM and Cortex Agentic Endpoint Security (datasheet + at-a-glance for each) |
+  | `soc` | Cortex XSIAM, XDR, Agentic Endpoint Security (datasheet + at-a-glance for each), AgentiX (datasheet + privacy datasheet), Agentic Assistant |
   | `identity` | Idira PAM, Endpoint Privilege Manager, IGA |
   | `cloud-management` | Strata Cloud Manager, Next-Generation Trust Security, certificate-outage brief (both trust PDFs say they extend SCM) |
   | `unit42` | Unit 42 Threat Intel Services |
@@ -41,7 +41,7 @@ There is no build, lint, or test. To check links, extract every `href`/`src` fro
 - **No templating:** the nav and footer are copied into every page. The nav lists every page except the current one, with Home first. Regenerate it on all nine pages at once (a short Python loop over a `(file, label)` list that replaces the `<div class="nav-links">` block) rather than editing by hand. Nav wraps to its own row under 1240px.
 - `site/assets/css/styles.css` is lines 1–445 of `~/lambda/site/assets/css/styles.css` (the ai_sec_by_design template), unchanged, plus a block at the end marked "Lambda resource hub additions" (`.dl-grid`/`.dl-card` download cards, `.featured` gradient border, `.series`, `.pill-row`). The stylesheet is linked as `styles.css?v=6`; bump the version on every page together after editing the CSS.
 - **Topology embeds:** each `.pdf-embed` is a link to the PDF that contains a PNG render (`site/assets/docs/topology/*.png`). PDF.js (self-hosted in `site/assets/vendor/pdfjs-3.11.174/`) swaps in a canvas render of page 1. It must be same-origin: loaded from cdnjs, the cross-origin worker stalls and `getDocument` never resolves. After editing a diagram PDF, re-render the PNG with `pdftoppm -png -r 150 -singlefile in.pdf out` so the fallback matches. Headless Chrome screenshots are unreliable for confirming the canvas swap; use `--timeout=15000` and treat the PNG as an acceptable result.
-- **Hardware illustrations:** `firewalls.html` shows the three PA-5500 front panels (`site/assets/images/hardware/*.jpg`, `.panel-fig` CSS) with numbered legends. They come from `NGFW & PAN-OS/pa-5500-hardware-reference.pdf` (Firewall Components chapter): extract them with `pdfimages -png`, flatten any image that has an smask onto white with PIL, then save at 1400 px wide as JPEG. Each legend follows that chapter's component table.
+- **Hardware illustrations:** `firewalls.html` shows the three PA-5500 front panels (`site/assets/images/hardware/*.jpg`, `.panel-fig` CSS) with numbered legends. They come from the PA-5500 hardware reference (Firewall Components chapter). The primary copy is `Datasheets/pa-5500-hardware-reference (1).pdf`, hosted as `site/assets/docs/datasheets/pa-5500-hardware-reference.pdf` and linked from the PA-5500 section header and the illustration note; `NGFW & PAN-OS/pa-5500-hardware-reference.pdf` is a byte-identical older download: extract them with `pdfimages -png`, flatten any image that has an smask onto white with PIL, then save at 1400 px wide as JPEG. Each legend follows that chapter's component table.
 - Downloads are plain `<a href="assets/docs/..." download>` links. PDFs live in `site/assets/docs/{datasheets,airs,genai}/` under URL-safe renamed filenames; the originals stay in the library folders. Each card's page count and size (`PDF · N pages · X MB`) is written by hand, so update it when you swap a PDF (`pdfinfo` for pages, `du -h` for size).
 - Spec numbers and port lists on `firewalls.html` and the index cards come straight from the datasheet tables. Re-extract them with `pdftotext -layout`. Some table cells only show up with `grep -B3 -A3` because of line wrapping.
 - GitHub rejects files over 100 MB and warns above 50 MB. The largest hosted PDF is the AIRS admin guide at 33 MB.
@@ -50,7 +50,7 @@ There is no build, lint, or test. To check links, extract every `href`/`src` fro
 
 | Folder | Contents |
 |---|---|
-| `Datasheets/` | Every datasheet/brief the site hosts: PA-400R/1400/3400/5400/5500, NGFW clustering, single-pass, Precision AI bundle, Prisma AIRS runtime, Cortex XSIAM and Agentic Endpoint, Idira PAM/EPM/IGA, Strata Cloud Manager, trust/cert briefs, Unit 42. `site/assets/docs/datasheets/` mirrors it 1:1 (only the AIRS file is renamed, dropping the `prisma_ds_` prefix). |
+| `Datasheets/` | Every datasheet/brief the site hosts: PA-400R/1400/3400/5400/5500 (plus the PA-5500 hardware reference), NGFW clustering, single-pass, Precision AI bundle, Prisma AIRS runtime, Cortex XSIAM, XDR, AgentiX (+ privacy datasheet), Agentic Assistant, and Agentic Endpoint, Idira PAM/EPM/IGA, Strata Cloud Manager, trust/cert briefs, Unit 42. `site/assets/docs/datasheets/` holds the hosted subset under the same filenames (two are renamed: the AIRS file drops its `prisma_ds_` prefix, and `pa-5500-hardware-reference (1).pdf` drops the ` (1)`). A PDF here with no hosted copy is a new arrival waiting for a page; `diff <(ls Datasheets) <(ls site/assets/docs/datasheets)` lists them. |
 | `AIRS/` | Prisma AIRS: runtime security admin and onboarding, AI model security, AI red teaming |
 | `NGFW & PAN-OS/` | PAN-OS admin, networking, CLI, API, Panorama API, GlobalProtect, User-ID, PA-5500 hardware reference, 12.1.8 release notes |
 | `NGFW & PAN-OS/12.1/` | Newer builds of five of those guides. Prefer these; only `ngfw-api.pdf` is identical to the top-level copy. |

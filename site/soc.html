@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOC (Cortex) | Lambda Resource Hub</title>
-  <meta name="description" content="Cortex XSIAM, XDR, AgentiX, Agentic Assistant, and Agentic Endpoint Security datasheets and summaries." />
+  <meta name="description" content="Cortex XSIAM, XDR, AgentiX, Agentic Assistant, Agentic Endpoint Security, and Unit 42 MDR datasheets and summaries." />
   <link rel="icon" type="image/png" href="assets/images/PAN-Color.png" />
   <link rel="stylesheet" href="assets/css/styles.css?v=6" />
 </head>
@@ -86,6 +86,12 @@
         <span class="dl-desc">What personal data AgentiX processes, who can access it, sub-processors, and processing locations.</span>
         <span class="dl-action">PDF &middot; 7 pages &middot; 0.2 MB <strong>Download &darr;</strong></span>
       </a>
+      <a class="dl-card featured" href="assets/docs/datasheets/mdr-subscription.pdf" download>
+        <span class="dl-kicker">Service description</span>
+        <span class="dl-title">Unit 42 Managed Detection and Response</span>
+        <span class="dl-desc">What the MDR subscription covers: monitoring, threat hunting, response, service level objectives, deliverables, and prerequisites.</span>
+        <span class="dl-action">PDF &middot; 5 pages &middot; 0.2 MB <strong>Download &darr;</strong></span>
+      </a>
     </div>
 
     <div class="two-col">
@@ -150,6 +156,42 @@
       </div>
     </div>
 
+    <p class="section-label">Managed services</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Unit 42 Managed Detection and Response</h2>
+        <div class="prose">
+          <p>A 24/7 managed service in which Unit 42 analysts monitor, investigate, and respond to threats remotely, working inside your own Cortex XDR Pro or Cortex XSIAM tenant.</p>
+          <ul>
+            <li><strong>Continuous monitoring:</strong> 24/7 analysis of the cases that Cortex raises with out-of-the-box detectors and automations. Unit 42 escalates the ones likely to have a negative security impact, such as an advanced persistent threat or an active threat actor, using alert stitching aligned with MITRE ATT&amp;CK.</li>
+            <li><strong>Coverage options:</strong> endpoint data only, or endpoint plus network, cloud, identity, and third-party data from the Cortex Analytics engine. Both are offered on Cortex XDR Pro and on Cortex XSIAM.</li>
+            <li><strong>Threat hunting:</strong> proactive hunts driven by threat intelligence, with hunting reports.</li>
+            <li><strong>Investigation and response:</strong> response actions include isolating an endpoint, opening a live terminal, retrieving files, quarantining or destroying files, running scripts, and terminating processes. Unit 42 may also deploy Cortex XDR Forensics, within your forensics license count.</li>
+            <li><strong>Service level objectives:</strong> mean time to resolve under 60 minutes for critical, high, and medium cases. By detection type, the targets are under 60 minutes for agent-side detections, under 70 minutes for server-side BIOCs/IOCs, and under 90 minutes for server-side multi-event analytics.</li>
+            <li><strong>Reports:</strong> impact reports, emerging-threat reports, cyber hygiene reports (patch, upgrade, and CVE findings), a monthly detection and response report, and a quarterly summary. XSIAM customers can also request a quarterly business review with a Technical Account Manager.</li>
+            <li><strong>Onboarding:</strong> a video session to enable the service, set the remediation level, agree on escalation procedures, and list your critical assets and VIP users.</li>
+            <li><strong>Prerequisites:</strong> Cortex XDR Pro, plus Cortex XSIAM ENT or ENT Premium for the XSIAM options (NG-SIEM doesn't qualify). The minimum is 200 agents for the XDR options and 1,000 for XSIAM, and the Cortex deployment must be complete first.</li>
+            <li><strong>Not included:</strong> product licenses, custom detections, playbooks, or correlation rules, and full incident response engagements, which Unit 42 Incident Response scopes separately.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Managed services in the Cortex console</h2>
+        <div class="prose">
+          <p>Cortex XSIAM and Cortex XDR tenants include built-in pages for working with Unit 42 managed services. According to the Cortex documentation, they appear when you subscribe to Unit 42 MDR, Managed Threat Hunting, or Managed XSIAM.</p>
+          <ul>
+            <li><strong>Managed Services page:</strong> one place to review Unit 42 reports (threat, impact, cyber hygiene, and monthly status). You can filter them, assign them to a teammate, track status from New through Resolved, comment or attach files to talk to the reporting analyst, and export to CSV.</li>
+            <li><strong>Response permissions:</strong> for each of the eight endpoint response actions, you choose <em>Yes</em> (act without approval), <em>Inform</em> (approval required first), or <em>No</em>. Servers and workstations are configured separately, so you can be stricter with critical assets.</li>
+            <li><strong>Escalation contacts:</strong> an ordered list with name, role, email, and phone. Unit 42 works down the list during a case or when an <em>Inform</em> action needs approval.</li>
+            <li><strong>Report forwarding:</strong> sends managed services reports to an email address or distribution list.</li>
+            <li><strong>Role-based access:</strong> changing a report's status or assignee, or adding a comment, requires the Managed Services action permission. Without it, users can only view reports.</li>
+            <li><strong>API:</strong> the XDR, XSIAM, and Cortex Cloud APIs expose managed services endpoints for reports, comments, assignment, and status.</li>
+            <li><strong>Related service:</strong> Managed Threat Hunting (MTH) is a separate add-on that provides 24/7 hunting with threat and impact reports. It requires at least 500 endpoints.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
     <p class="section-label">Online</p>
     <div class="dl-grid">
       <a class="dl-card" href="https://www.paloaltonetworks.com/cortex/cortex-xsiam" target="_blank" rel="noopener">
@@ -175,6 +217,24 @@
         <span class="dl-title">Cortex AgentiX</span>
         <span class="dl-desc">Overview of Cortex AgentiX.</span>
         <span class="dl-action">paloaltonetworks.com <strong>Open &nearr;</strong></span>
+      </a>
+      <a class="dl-card" href="https://www.paloaltonetworks.com/unit42/respond/managed-detection-response" target="_blank" rel="noopener">
+        <span class="dl-kicker">Service page</span>
+        <span class="dl-title">Unit 42 MDR</span>
+        <span class="dl-desc">Overview of Unit 42 Managed Detection and Response.</span>
+        <span class="dl-action">paloaltonetworks.com <strong>Open &nearr;</strong></span>
+      </a>
+      <a class="dl-card" href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/managed-services-in-cortex-xsiam" target="_blank" rel="noopener">
+        <span class="dl-kicker">Documentation</span>
+        <span class="dl-title">Managed Services in Cortex XSIAM</span>
+        <span class="dl-desc">Review, assign, and comment on Unit 42 reports in your tenant.</span>
+        <span class="dl-action">cortex-docs.paloaltonetworks.com <strong>Open &nearr;</strong></span>
+      </a>
+      <a class="dl-card" href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/managed-services-configuration-in-cortex/configure-actions-permissions" target="_blank" rel="noopener">
+        <span class="dl-kicker">Documentation</span>
+        <span class="dl-title">Managed Services response permissions</span>
+        <span class="dl-desc">Set Yes, Inform, or No for each response action on servers and workstations.</span>
+        <span class="dl-action">cortex-docs.paloaltonetworks.com <strong>Open &nearr;</strong></span>
       </a>
       <a class="dl-card" href="https://docs-cortex.paloaltonetworks.com/" target="_blank" rel="noopener">
         <span class="dl-kicker">Documentation</span>

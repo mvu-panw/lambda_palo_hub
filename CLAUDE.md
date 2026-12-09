@@ -19,7 +19,22 @@ The UI is a sibling of the internal account site in `~/lambda/site` (the `lambda
 python3 -m http.server 8100 --directory site    # preview (port 8100 by convention)
 ```
 
-There is no build, lint, or test. To check links, extract every `href`/`src` from `site/*.html` and curl each against the local server. Headless Chrome can't render narrower than about 500px, so to check mobile layout, screenshot a scratch page that iframes the site at `width="390"`.
+There is no build, lint, or test. To check links, with the preview server running:
+
+```bash
+python3 - <<'EOF'
+import glob, re, urllib.request, urllib.error
+paths = set()
+for f in glob.glob('site/*.html'):
+    html = re.sub(r'<!--.*?-->', '', open(f).read(), flags=re.S)  # skip the card template comment
+    paths |= {p.split('?')[0] for p in re.findall(r'(?:href|src)="([^"#]+)"', html) if not re.match(r'(https?|mailto):', p)}
+for p in sorted(paths):
+    try: urllib.request.urlopen(urllib.request.Request(f'http://localhost:8100/{p}', method='HEAD'))
+    except urllib.error.HTTPError as e: print(e.code, p)
+EOF
+```
+
+A copy-ready `.dl-card` template sits in an HTML comment near the top of `resources.html`. Headless Chrome can't render narrower than about 500px, so to check mobile layout, screenshot a scratch page that iframes the site at `width="390"`.
 
 ## Site conventions
 
@@ -30,7 +45,7 @@ There is no build, lint, or test. To check links, extract every `href`/`src` fro
   | `index` | Quick downloads (PA-5500/5400/3400/1400 + AIRS datasheet), a "Cortex datasheets" row (XSIAM, XDR, AgentiX, Agentic Assistant, Agentic Endpoint Security), Explore grid linking every page |
   | `firewalls` | Spec comparison table, per-series cards |
   | `ai-security` | AIRS datasheet, 4 AIRS product guides, 8 GenAI reference architectures |
-  | `soc` | Cortex XSIAM, XDR, Agentic Endpoint Security (datasheet + at-a-glance for each), AgentiX (datasheet + privacy datasheet), Agentic Assistant |
+  | `soc` | Cortex XSIAM, XDR, Agentic Endpoint Security (datasheet + at-a-glance for each), AgentiX (datasheet + privacy datasheet), Agentic Assistant; "Managed services" section: Unit 42 MDR service description plus console/permissions notes from the Cortex docs |
   | `identity` | Idira PAM, Endpoint Privilege Manager, IGA |
   | `cloud-management` | Strata Cloud Manager, Next-Generation Trust Security, certificate-outage brief (both trust PDFs say they extend SCM) |
   | `unit42` | Unit 42 Threat Intel Services |
@@ -46,11 +61,13 @@ There is no build, lint, or test. To check links, extract every `href`/`src` fro
 - Spec numbers and port lists on `firewalls.html` and the index cards come straight from the datasheet tables. Re-extract them with `pdftotext -layout`. Some table cells only show up with `grep -B3 -A3` because of line wrapping.
 - GitHub rejects files over 100 MB and warns above 50 MB. The largest hosted PDF is the AIRS admin guide at 33 MB.
 
+`cortex_all_urls.txt` (local-only, ~25k URLs) lists every Cortex docs page. Don't crawl it: grep the URL slugs for a topic, then fetch the matching pages as Markdown by appending `.md` to each URL. Note the docs domain is `cortex-docs.paloaltonetworks.com`; the older `docs-cortex.` links redirect there.
+
 ## Reference library layout
 
 | Folder | Contents |
 |---|---|
-| `Datasheets/` | Every datasheet/brief the site hosts: PA-400R/1400/3400/5400/5500 (plus the PA-5500 hardware reference), NGFW clustering, single-pass, Precision AI bundle, Prisma AIRS runtime, Cortex XSIAM, XDR, AgentiX (+ privacy datasheet), Agentic Assistant, and Agentic Endpoint, Idira PAM/EPM/IGA, Strata Cloud Manager, trust/cert briefs, Unit 42. `site/assets/docs/datasheets/` holds the hosted subset under the same filenames (two are renamed: the AIRS file drops its `prisma_ds_` prefix, and `pa-5500-hardware-reference (1).pdf` drops the ` (1)`). A PDF here with no hosted copy is a new arrival waiting for a page; `diff <(ls Datasheets) <(ls site/assets/docs/datasheets)` lists them. |
+| `Datasheets/` | Every datasheet/brief the site hosts: PA-400R/1400/3400/5400/5500 (plus the PA-5500 hardware reference), NGFW clustering, single-pass, Precision AI bundle, Prisma AIRS runtime, Cortex XSIAM, XDR, AgentiX (+ privacy datasheet), Agentic Assistant, and Agentic Endpoint, Unit 42 MDR service description, Idira PAM/EPM/IGA, Strata Cloud Manager, trust/cert briefs, Unit 42. `site/assets/docs/datasheets/` holds the hosted subset under the same filenames (two are renamed: the AIRS file drops its `prisma_ds_` prefix, and `pa-5500-hardware-reference (1).pdf` drops the ` (1)`). A PDF here with no hosted copy is a new arrival waiting for a page; `diff <(ls Datasheets) <(ls site/assets/docs/datasheets)` lists them. |
 | `AIRS/` | Prisma AIRS: runtime security admin and onboarding, AI model security, AI red teaming |
 | `NGFW & PAN-OS/` | PAN-OS admin, networking, CLI, API, Panorama API, GlobalProtect, User-ID, PA-5500 hardware reference, 12.1.8 release notes |
 | `NGFW & PAN-OS/12.1/` | Newer builds of five of those guides. Prefer these; only `ngfw-api.pdf` is identical to the top-level copy. |

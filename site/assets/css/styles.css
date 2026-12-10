@@ -534,3 +534,8 @@ code { font-size: 0.85em; }
 .panel-fig li::marker { color: var(--cyan); font-weight: 600; }
 .note a { color: var(--cyan); text-decoration: none; }
 .note a:hover { text-decoration: underline; }
+
+/* Cards with two actions (open in a new tab + download). The card is a <div>, not a link. */
+.dl-card .dl-links { margin-left: auto; display: flex; gap: 14px; }
+.dl-card .dl-links a { color: var(--cyan); font-weight: 600; font-size: 0.85rem; text-decoration: none; }
+.dl-card .dl-links a:hover { text-decoration: underline; }
